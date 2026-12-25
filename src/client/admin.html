@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Шахматы: администратор</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page wide">
+      <h1>Администратор</h1>
+
+      <form id="login" class="card" hidden>
+        <label for="password">Пароль администратора</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <button type="submit">Войти</button>
+        <p id="login-error" class="error" aria-live="polite"></p>
+      </form>
+
+      <section id="panel" hidden>
+        <div class="card">
+          <div class="filter">
+            <label for="time-control">Контроль времени:</label>
+            <select id="time-control">
+              <option value="none">Без часов</option>
+              <option value="5+3">5 минут + 3 секунды за ход</option>
+              <option value="10+5" selected>10 минут + 5 секунд за ход</option>
+              <option value="15+10">15 минут + 10 секунд за ход</option>
+              <option value="30+0">30 минут без добавки</option>
+              <option value="move">24 часа на каждый ход</option>
+              <option value="custom">Своё…</option>
+            </select>
+            <span id="custom-time" class="custom-time" hidden>
+              <label for="custom-minutes">минут на партию</label>
+              <input id="custom-minutes" type="number" min="1" max="600" step="1" value="20" inputmode="numeric" />
+              <label for="custom-increment">секунд за ход</label>
+              <input id="custom-increment" type="number" min="0" max="300" step="1" value="0" inputmode="numeric" />
+            </span>
+          </div>
+          <button id="create" type="button">Создать партию</button>
+          <button id="logout" type="button" class="quiet">Выйти</button>
+          <p id="create-error" class="error" aria-live="polite"></p>
+        </div>
+
+        <div id="created" class="card" hidden>
+          <h2 id="links-title"></h2>
+          <p>Отправьте игрокам ссылки белых и чёрных. Каждая ссылка даёт право ходить за свою сторону.</p>
+          <div id="links"></div>
+        </div>
+
+        <div class="card">
+          <h2>Партии</h2>
+          <div class="filter">
+            <label for="idle-days">Без ходов дольше, дней:</label>
+            <input id="idle-days" type="number" min="0" step="1" inputmode="numeric" placeholder="все" />
+            <button id="refresh" type="button">Обновить</button>
+            <button id="delete-selected" type="button" class="danger" disabled>Удалить выбранные</button>
+          </div>
+          <p id="list-error" class="error" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table id="games">
+              <thead>
+                <tr>
+                  <th><input id="select-all" type="checkbox" aria-label="Выбрать все" /></th>
+                  <th>Создана</th>
+                  <th>Последний ход</th>
+                  <th>Статус</th>
+                  <th>Продолжительность</th>
+                  <th>Ходов</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="games-body"></tbody>
+            </table>
+          </div>
+          <p id="list-empty" class="muted" hidden>Партий нет.</p>
+        </div>
+
+        <div class="card">
+          <h2>Наборы фигур</h2>
+          <p class="muted">
+            Основной набор изменить и удалить нельзя. Остальные можно менять, копировать и удалять.
+            Каждый игрок сам выбирает набор на странице партии.
+          </p>
+          <div id="sets" class="sets"></div>
+          <p id="sets-error" class="error" aria-live="polite"></p>
+          <button id="set-new" type="button">Новый пустой набор</button>
+
+          <div id="set-editor" class="editor" hidden>
+            <h3 id="editor-title"></h3>
+            <div class="filter">
+              <label for="set-name">Название:</label>
+              <input id="set-name" type="text" maxlength="40" autocomplete="off" />
+            </div>
+            <div class="filter">
+              <button id="pick-folder" type="button">Выбрать папку с фигурами…</button>
+              <button id="pick-files" type="button">Выбрать файлы…</button>
+            </div>
+            <p class="muted">
+              В папке должны лежать файлы SVG с именами wK, wQ, wR, wB, wN, wP (белые) и bK, bQ, bR, bB, bN, bP (чёрные),
+              каждый не больше 100 КБ. Файлы можно и перетащить сюда мышью.
+              Чтобы заменить одну фигуру, нажмите на неё ниже и выберите файл с любым именем.
+            </p>
+            <input id="folder-input" type="file" webkitdirectory multiple hidden />
+            <input id="files-input" type="file" accept=".svg,image/svg+xml" multiple hidden />
+            <input id="slot-input" type="file" accept=".svg,image/svg+xml" hidden />
+            <div class="editor-body">
+              <div id="slots" class="slots"></div>
+              <div id="set-preview" class="preview"></div>
+            </div>
+            <p id="set-status" aria-live="polite"></p>
+            <button id="set-publish" type="button" disabled></button>
+            <button id="set-cancel" type="button" class="quiet">Отмена</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./admin/main.ts"></script>
+  </body>
+</html>

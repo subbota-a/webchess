@@ -1,0 +1,27 @@
+{
+  "name": "webchess",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "db:local": "wrangler d1 migrations apply webchess --local",
+    "dev": "vite build && npm run db:local && concurrently -k -n client,server \"vite build --watch\" \"wrangler dev\"",
+    "dev:lan": "vite build && npm run db:local && concurrently -k -n client,server \"vite build --watch\" \"wrangler dev --ip 0.0.0.0\"",
+    "types": "wrangler types",
+    "check": "tsc -p . && tsc -p src/client",
+    "test": "(test -d dist/client || vite build) && vitest run",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

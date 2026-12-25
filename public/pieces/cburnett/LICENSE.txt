@@ -1,0 +1,8 @@
+Chess pieces "cburnett" by Colin M.L. Burnett
+https://en.wikipedia.org/wiki/User:Cburnett
+
+Licensed under the GNU General Public License, version 2 or later (GPLv2+):
+https://www.gnu.org/licenses/gpl-2.0.txt
+
+Files taken from the Lichess project:
+https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
