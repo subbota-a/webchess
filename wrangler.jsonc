@@ -16,7 +16,7 @@
     {
       "binding": "DB",
       "database_name": "webchess",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "10c0d271-68d6-49d2-821a-85973d5d05a4",
       "migrations_dir": "migrations"
     }
   ]
